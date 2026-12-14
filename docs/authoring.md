@@ -95,6 +95,10 @@ and shared-paint bindings.
   no automatic fitting, wrapping or shrinking is provided. Empty text is a replacement, not
   omission.
 
+For multiline values, see
+[newline handling and escaping](binding-api.md#newline-handling-and-escaping). A line feed can
+survive binding and still appear as a space in a viewer.
+
 ## Polish the input list
 
 Use optional

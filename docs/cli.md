@@ -146,6 +146,10 @@ an object keyed by input name; null and other types are errors. Each entry still
 `key` and `kind`, plus the fields below. Unknown or duplicate properties remain errors, including a
 misspelled `bindings` property in an otherwise empty request.
 
+For `text`, JSON `"North\nSouth"` supplies a line feed and `"North\\nSouth"` supplies a literal
+backslash and n. See [newline handling and escaping](binding-api.md#newline-handling-and-escaping)
+for examples and browser compatibility.
+
 A minimum useful request replaces one input:
 
 ```json
