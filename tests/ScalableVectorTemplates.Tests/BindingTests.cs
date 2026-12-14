@@ -41,6 +41,19 @@ public sealed class BindingTests
         return result.Image;
     }
 
+    /// <summary>Each target keeps the caller's line feeds and literal backslashes.</summary>
+    [TestMethod]
+    public void SharedTextPreservesLineBreaksAndLiteralEscapes()
+    {
+        var template = Template("<text data-svt-text='note'>Pier</text>" +
+            "<text><tspan data-svt-text='note'>Terminal</tspan></text>");
+        const string value = "North\n\nSouth\\nWest & <Pier>";
+        var output = Success(template.Bind([TemplateBinding.Text("note", value)]));
+        var root = XElement.Parse(output.Xml);
+        var targets = root.Descendants().Where(element => element.Attribute("data-svt-text")?.Value == "note");
+        CollectionAssert.AreEqual(new[] { value, value }, targets.Select(element => element.Value).ToArray());
+    }
+
     /// <summary>Preserves text placement, comments, PIs, attributes and omission.</summary>
     [TestMethod]
     public void TextPlacementAndRawValues()
