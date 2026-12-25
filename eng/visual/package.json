@@ -15,7 +15,7 @@
     "probe:authoring": "node probe-authoring.mjs"
   },
   "dependencies": {
-    "puppeteer": "25.18.1",
+    "puppeteer": "26.3.0",
     "pngjs": "7.0.0"
   }
 }
